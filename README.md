@@ -1,16 +1,18 @@
-<b>AzaharPlus</b> is a fork of the Azahar 3DS emulator with extra features.
+<b>AzaharPlus（繁體中文共存版）</b> 是基於 Azahar 3DS 模擬器開發的擴充功能分支。
 
-Each version is the same as the corresponding version of Azahar exept for this:
-- Compatibility with all game files. If a file works with any Citra fork, it works with AzaharPlus.
-- Ability to download system files from official servers. No need for an actual 3DS.
-- Compatibility with older CPUs (no SSE4.2 required)
-- Compatibility with Android 9
-- ZipPass: A new way to exchange StreetPass data through zip files
-- Built in cheats
-- Amiibo generation
-- Better multiplayer compatibility with other Citra forks
+[繁體中文 (台灣)](README.md) | [English](README.en.md)
 
-The Azahar logo is the property of PabloMK7 and angyartanddraw
+各版本與對應的 Azahar 相同，並額外提供以下特性：
+- 相容所有遊戲檔案：只要能在任何 Citra 分支執行的檔案，皆可在 AzaharPlus 執行。
+- 可直接從官方伺服器下載系統檔案，不需準備實體 3DS 主機。
+- 相容較舊款 CPU（不強制要求 SSE4.2 指令集）。
+- 相容 Android 9 系統。
+- **ZipPass**：透過 ZIP 壓縮檔交換擦身通訊（StreetPass）資料的新方式。
+- 內建金手指（Cheats）功能。
+- 支援 Amiibo 生成。
+- 與其他 Citra 分支之間有更好的連線多人相容性。
+
+Azahar 標誌版權歸屬 PabloMK7 與 angyartanddraw 所有。
 ---
 
 ![Azahar Emulator](https://azahar-emu.org/resources/images/logo/azahar-name-and-logo.svg)
@@ -19,67 +21,58 @@ The Azahar logo is the property of PabloMK7 and angyartanddraw
 ![GitHub Release](https://img.shields.io/github/v/release/AzaharPlus/AzaharPlus?label=Current%20Release)
 ![GitHub Downloads](https://img.shields.io/github/downloads/AzaharPlus/AzaharPlus/total?logo=github&label=GitHub%20Downloads)
 
-# Installation
+# 安裝說明
 
-Download the latest release from [Releases](https://github.com/AzaharPlus/AzaharPlus/releases).
+請至 [Releases](https://github.com/AzaharPlus/AzaharPlus/releases) 下載最新版本。
 
-### Android
+### Android 版本
+Android 建置版本提供兩種封裝模式：
+- **取代版（Replace）**：使用與 Azahar 相同的應用程式 ID，會覆蓋取代裝置上原有的 Azahar；顯示名稱為「AzaharPlus」，圖示背景為藍色（若您有前端啟動器會指定啟動 Azahar，建議選此版本）。
+- **共存版（Coexist）**：使用獨立的新應用程式 ID，可與原版 Azahar 同時安裝共存不衝突；顯示名稱為「+AzaharPlus+」，圖示背景為紅色。
 
-The Android build is available in 2 flavors.
-
-- Replace: It has the same application id as Azahar, so it will replace it on the device.
-Its display name is "AzaharPlus" and its icon background is blue.
-Use this one if you have other apps that target Azahar, like a frontend for example.
-
-- Coexist: It has a new application id so it can coexist with Azahar without issues.
-Its display name is "+AzaharPlus+" and its icon background is red.
-
-### Cocoon
-
-The easiest way to use AzaharPlus with Cocoon is to uninstall Azahar and install the replace variant of AzaharPlus. It wiil be seen as Azahar by Cocoon.
+### Cocoon 前端
+搭配 Cocoon 使用的最簡單方式，是移除原版 Azahar 後安裝取代版 AzaharPlus，Cocoon 即可直接辨識為 Azahar。
 
 ### Batocera
-
-To use AzaharPlus with Batocera you can install the Batocera Unofficial Add-ons
-
- https://github.com/batocera-unofficial-addons/batocera-unofficial-addons
+若要在 Batocera 使用 AzaharPlus，可安裝 Batocera Unofficial Add-ons：  
+https://github.com/batocera-unofficial-addons/batocera-unofficial-addons
 
 # ZipPass
 
-ZipPass allows you to share StreetPass data in the form of zip files.<br>
-On desktop it is in File > ZipPass. On android it is in the main menu.
+ZipPass 可讓您以 ZIP 壓縮檔形式分享擦身通訊（StreetPass）資料。<br>
+桌面版位於 `File > ZipPass`；Android 版位於主選單中。
 
-- It can only be used when no game is running.
-- It requires system files and LLE modules enabled.
-- You need to enable StreetPass in your games.
-- The export feature will save the StreetPass data of all your games in a xxx.pass.zip file.
-- The import feature lets you pick one or several xxx.pass.zip files and will simulate StreetPass tags.
-- You can pick as many files as you want for the import but every game has a limit for its queue and anything - beyond that will be ignored.
-- This is all pretty experimental so in case of issues, I added a menu to disable StreetPass on every game. You won't lose anything, you will simply need to enable StreetPass again.
-- I opened a topic on the github for people to share their data: [ZipPass Exchange](https://github.com/AzaharPlus/AzaharPlus/discussions/117)
+- 只能在未執行任何遊戲時使用。
+- 需要已安裝系統檔案並啟用 LLE 模組。
+- 需先在遊戲內啟用擦身通訊功能。
+- 匯出功能會將所有遊戲的擦身通訊資料儲存為 `xxx.pass.zip` 檔案。
+- 匯入功能可選取單一或多個 `xxx.pass.zip` 檔案並模擬擦身配對。
+- 匯入時可選取任意數量的檔案，但每款遊戲的佇列均有上限，超過部分將被忽略。
+- 此功能仍屬實驗性質；若遇到問題，選單中提供關閉所有遊戲擦身通訊的功能（不會遺失資料，只需再重新啟用即可）。
+- 社群資料交流討論區：[ZipPass Exchange](https://github.com/AzaharPlus/AzaharPlus/discussions/117)
 
-# Build instructions
+# 建置說明
 
-Please refer this repository's [wiki](https://github.com/AzaharPlus/AzaharPlus/wiki/Building-From-Source) for build instructions
+編譯與建置教學請參閱儲存庫 [Wiki](https://github.com/AzaharPlus/AzaharPlus/wiki/Building-From-Source)。
 
-# Minimum requirements
-Below are the minimum requirements to run AzaharPlus:
+# 最低系統需求
 
-### Desktop
+### 桌面版（Desktop）
 ```
-Operating System: Windows 10 (64-bit), or modern 64-bit Linux
-CPU: x86-64/ARM64 CPU (Windows for ARM not supported). Single core performance higher than 1,800 on Passmark
-GPU: OpenGL 4.3 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
-```
-### Android
-```
-Operating System: Android 9.0+ (64-bit)
-CPU: Snapdragon 835 SoC or better
-GPU: OpenGL ES 3.2 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
+作業系統：Windows 10（64 位元）或現代 64 位元 Linux
+處理器：x86-64 / ARM64 CPU（不支援 Windows on ARM）；PassMark 單核心效能需高於 1,800
+顯示卡：支援 OpenGL 4.3 或 Vulkan 1.1
+記憶體：2GB RAM（建議 4GB）
 ```
 
-# Where to find this project
-- Github: https://github.com/AzaharPlus/AzaharPlus
-- Radicle: [rad:z3A98CGFJYqHnttims4N7jYNzRoDu](https://radicle.network/nodes/rosa.radicle.network/rad%3Az3A98CGFJYqHnttims4N7jYNzRoDu)
+### Android 版
+```
+作業系統：Android 9.0 以上（64 位元）
+處理器：Snapdragon 835 SoC 或同級以上
+顯示卡：支援 OpenGL ES 3.2 或 Vulkan 1.1
+記憶體：2GB RAM（建議 4GB）
+```
+
+# 專案連結
+- GitHub：https://github.com/AzaharPlus/AzaharPlus
+- Radicle：[rad:z3A98CGFJYqHnttims4N7jYNzRoDu](https://radicle.network/nodes/rosa.radicle.network/rad%3Az3A98CGFJYqHnttims4N7jYNzRoDu)
