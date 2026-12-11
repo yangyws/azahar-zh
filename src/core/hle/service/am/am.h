@@ -8,6 +8,7 @@
 #include <atomic>
 #include <functional>
 #include <future>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <set>
@@ -78,6 +79,7 @@ enum class InstallStatus : u32 {
     ErrorAborted,
     ErrorInvalid,
     ErrorEncrypted,
+    ErrorCannotCheckBundle,
 };
 
 enum class ImportTitleContextState : u8 {
@@ -128,6 +130,7 @@ using ProgressCallback = void(std::size_t, std::size_t);
 class NCCHCryptoFile final {
 public:
     NCCHCryptoFile(const std::string& out_file, bool encrypted_content);
+    NCCHCryptoFile(const std::string& out_file, bool encrypted_content, bool compress);
 
     void Write(const u8* buffer, std::size_t length);
     bool IsError() {
@@ -174,6 +177,10 @@ private:
     ExeFs_Header exefs_header{};
     std::size_t exefs_header_written = 0;
     bool exefs_header_processed = false;
+
+    // The extended header after decryption, used for the NCCH signature check.
+    std::vector<u8> exheader;
+    void RegisterExheader(std::size_t offset, const u8* data, std::size_t length);
 };
 
 class CIAFile;
@@ -209,12 +216,13 @@ public:
     /// Parses and saves a TMD, and creates the folders and paths for its contents.
     static PreparedTitleMetadata PrepareTitleMetadata(Service::FS::MediaType media_type,
                                                       bool is_update, std::span<const u8> tmd_data,
-                                                      std::size_t offset);
+                                                      std::size_t offset, bool do_signature_checks);
 
     /// Creates the folders and paths for the contents of an already installed TMD.
     static PreparedTitleMetadata PrepareAdditionalContent(Service::FS::MediaType media_type,
                                                           bool is_update,
-                                                          FileSys::TitleMetadata tmd);
+                                                          FileSys::TitleMetadata tmd,
+                                                          bool do_signature_checks);
 
     explicit CIAFile(Core::System& system_, Service::FS::MediaType media_type,
                      bool from_cdn = false);
@@ -262,6 +270,12 @@ public:
 
     void AuthorizeDecryptionFromHLE();
 
+    bool SignatureChecksEnabed() const {
+        return false;
+    }
+
+    Result VerifyContent(u16 content_index);
+
 private:
     friend void AuthorizeCIAFileDecryption(CIAFile* cia_file, Kernel::HLERequestContext& ctx);
 
@@ -273,11 +287,15 @@ private:
 
     // Sections (tik, tmd, contents) are being imported individually
     bool from_cdn;
+
     bool decryption_authorized;
+    bool do_signature_checks = false;
+
     bool is_done = false;
     bool is_closed = false;
     bool is_cancel = false;
     bool is_additional_content = false;
+    bool verification_failed = false;
     // Whether a TMD was installed by this file, so its title has contents to clean up on abort.
     bool tmd_installed = false;
 
@@ -302,6 +320,8 @@ private:
 
     class DecryptionState;
     std::unique_ptr<DecryptionState> decryption_state;
+    class VerificationState;
+    std::unique_ptr<VerificationState> verification_state;
 };
 
 class CurrentImportingTitle {
@@ -339,7 +359,10 @@ public:
     }
 
     /// Installs a ticket from its data, returning its title id and ticket id.
-    static ResultVal<std::pair<u64, u64>> Commit(std::span<const u8> ticket_data);
+    /// With do_signature_checks, it is first verified
+    /// (signature, and console ID for personalized tickets).
+    static ResultVal<std::pair<u64, u64>> Commit(std::span<const u8> ticket_data,
+                                                 bool do_signature_checks);
 
 private:
     u64 written = 0;
@@ -394,6 +417,10 @@ public:
 
     void Cancel(FS::MediaType media_type, u64 title_id);
 
+    u16 GetIndex() const {
+        return index;
+    }
+
     /// Returns the import context of this content, or nullptr if it no longer exists.
     ImportContentContext* GetImportContext();
 
@@ -410,6 +437,60 @@ private:
     u16 index;
 };
 
+class BundleCIAHandler {
+public:
+    BundleCIAHandler();
+
+    bool RegisterBundle(const std::string& filename);
+
+    std::vector<std::pair<u64, FS::MediaType>> List() const;
+
+    bool HasTitle(u64 title_id, FS::MediaType mediatype,
+                  u64 content_index = std::numeric_limits<u64>::max()) const;
+
+    bool HasContent(u64 title_id, FS::MediaType mediatype, u64 content_index);
+
+    const FileSys::Ticket* GetTicket(u64 title_id) const;
+
+    const FileSys::TitleMetadata* GetTitleMetadata(
+        u64 title_id, FS::MediaType mediatype,
+        u64 content_index = std::numeric_limits<u64>::max()) const;
+
+    std::unique_ptr<FileUtil::IOFileBase> OpenContentFile(u64 title_id, FS::MediaType mediatype,
+                                                          u64 content_index) const;
+
+private:
+    std::vector<FileSys::CIAContainer> cia_containers;
+};
+
+BundleCIAHandler* getGlobalCiaHandler();
+
+struct CciContainer {
+    u64 tid;
+	std::string filepath;
+    FileSys::Ticket ticket;
+    FileSys::TitleMetadata tmd;
+};
+
+class CciHandler {
+public:
+    CciHandler();
+
+    bool RegisterCci(const std::string& filename);
+
+    bool HasTitle(u64 title_id) const;
+
+    const FileSys::Ticket* GetTicket(u64 title_id) const;
+
+    const FileSys::TitleMetadata* GetTitleMetadata(u64 title_id) const;
+
+    std::unique_ptr<FileUtil::IOFileBase> OpenContentFile(u64 title_id, u64 content_index) const;
+
+    std::vector<CciContainer> cci_containers;
+};
+
+CciHandler* getGlobalCciHandler();
+
 /**
  * Installs a CIA file from a specified file path.
  * @param path file path of the CIA file to install
@@ -424,8 +505,7 @@ InstallStatus InstallCIA(const std::string& path,
  * that can be installed.
  * @param path file path of the CIA file to check to install
  */
-InstallStatus CheckCIAToInstall(const std::string& path, bool& is_compressed,
-                                bool check_encryption);
+InstallStatus CheckCIAToInstall(const std::string& path, bool& is_compressed, bool& is_bundle);
 
 /**
  * Get CIA metadata information from file.
@@ -453,10 +533,18 @@ u64 GetTitleUpdateId(u64 title_id);
  */
 Service::FS::MediaType GetTitleMediaType(u64 titleId);
 
+FileSys::Ticket GetTicket(u64 title_id, u64 ticket_id);
+
 /**
  * Get the .tik path for a title_id and ticket_id.
  */
 std::string GetTicketPath(u64 title_id, u64 ticket_id);
+
+/**
+ * Get the .tmd for a title, unlike GetTitleMetadataPath, this supports bundled archives.
+ */
+FileSys::TitleMetadata GetTitleMetadata(Service::FS::MediaType media_type, u64 tid,
+                                        bool update = false);
 
 /**
  * Get the .tmd path for a title
@@ -468,6 +556,18 @@ std::string GetTicketPath(u64 title_id, u64 ticket_id);
 std::string GetTitleMetadataPath(Service::FS::MediaType media_type, u64 tid, bool update = false);
 
 /**
+ * Check if the content is present (intalled or in bundle)
+ */
+bool TitleContentExists(Service::FS::MediaType media_type, u64 tid, std::size_t index,
+                        bool update = false);
+
+/**
+ * Opens a file to the specified content (installed or in bundle)
+ */
+std::unique_ptr<FileUtil::IOFileBase> GetTitleContent(Service::FS::MediaType media_type, u64 tid,
+                                                      std::size_t index, bool update = false);
+
+/**
  * Get the .app path for a title's installed content index.
  * @param media_type the media the title exists on
  * @param tid the title ID to get
@@ -475,8 +575,8 @@ std::string GetTitleMetadataPath(Service::FS::MediaType media_type, u64 tid, boo
  * @param update set true if the incoming TMD should be used instead of the current TMD
  * @returns string path to the .app file
  */
-std::string GetTitleContentPath(FS::MediaType media_type, u64 tid, std::size_t index = 0,
-                                bool update = false);
+std::string GetTitleContentPath(FS::MediaType media_type, u64 tid, std::size_t index,
+                                bool update, bool includeHandlers);
 
 /**
  * Get the folder for a title's installed content.
@@ -1113,6 +1213,10 @@ public:
          */
         void GetDeviceCert(Kernel::HLERequestContext& ctx);
 
+        void ImportCertificates(Kernel::HLERequestContext& ctx);
+
+        void ImportCertificate(Kernel::HLERequestContext& ctx);
+
         void CommitImportTitlesAndUpdateFirmwareAuto(Kernel::HLERequestContext& ctx);
 
         void DeleteTicketId(Kernel::HLERequestContext& ctx);
@@ -1161,6 +1265,15 @@ public:
         force_new_device_id = true;
     }
 
+    std::unique_ptr<BundleCIAHandler>& GetBundleCIAHandler() {
+        return bundle_cia_handler;
+    }
+
+    /**
+     * Scans all storage mediums for titles for listing.
+     */
+    void ScanForAllTitles();
+
 private:
     void ScanForTickets();
 
@@ -1173,11 +1286,6 @@ private:
     void ScanForTitles(Service::FS::MediaType media_type);
 
     void ScanForTitlesImpl(Service::FS::MediaType media_type);
-
-    /**
-     * Scans all storage mediums for titles for listing.
-     */
-    void ScanForAllTitles();
 
     Core::System& system;
     bool cia_installing = false;
@@ -1196,6 +1304,7 @@ private:
     std::shared_ptr<CurrentImportingTitle> importing_title;
     std::map<u64, ImportTitleContext> import_title_contexts;
     std::multimap<u64, ImportContentContext> import_content_contexts;
+    std::unique_ptr<BundleCIAHandler> bundle_cia_handler;
 
     template <class Archive>
     void serialize(Archive& ar, const unsigned int);

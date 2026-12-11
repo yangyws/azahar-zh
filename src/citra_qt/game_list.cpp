@@ -1,6 +1,6 @@
 // Copyright 2015-2026 Citra Emulator Project / Azahar Emulator Project
-// Licensed under GPLv2 or any later version
-// Refer to the misc/licenses/gplv2.txt file included.
+// Licensed under GPLv3 or any later version
+// Refer to the LICENSE.txt file included.
 
 #include <QActionGroup>
 #include <QApplication>
@@ -20,6 +20,7 @@
 #include <QMessageBox>
 #include <QModelIndex>
 #include <QPainter>
+#include <QScreen>
 #include <QStandardItem>
 #include <QStandardItemModel>
 #include <QStyledItemDelegate>
@@ -87,6 +88,13 @@ bool GameListSearchField::KeyReleaseEater::eventFilter(QObject* obj, QEvent* eve
                 return QObject::eventFilter(obj, event);
             }
             break;
+        }
+        // up, down, tab
+        // If the up arrow, down arrow, or tab key is pressed, this should move focus to the
+        // treeview
+        case Qt::Key_Up:
+        case Qt::Key_Down: {
+            gamelist->tree_view->setFocus();
         }
         default:
             return QObject::eventFilter(obj, event);
@@ -521,6 +529,16 @@ void GameList::DonePopulating(const QStringList& watch_list) {
     emit PopulatingCompleted();
 }
 
+// Creating a pop-up on a secondary screen that has a different DPI causes the pop-up to appear
+// in the wrong position. So first set the screen the menu should appear in before creatig it, so
+// that it uses the correct DPI.
+static void ExecContextMenu(QMenu& menu, const QPoint& global_pos) {
+    if (QScreen* screen = QGuiApplication::screenAt(global_pos)) {
+        menu.setScreen(screen);
+    }
+    menu.exec(global_pos);
+}
+
 void GameList::PopupContextMenu(const QPoint& menu_location) {
     QModelIndex item = tree_view->indexAt(menu_location);
     if (!item.isValid())
@@ -553,7 +571,7 @@ void GameList::PopupContextMenu(const QPoint& menu_location) {
         break;
     }
 
-    context_menu.exec(tree_view->viewport()->mapToGlobal(menu_location));
+    ExecContextMenu(context_menu, tree_view->viewport()->mapToGlobal(menu_location));
 }
 
 void GameList::PopupHeaderContextMenu(const QPoint& menu_location) {
@@ -582,7 +600,7 @@ void GameList::PopupHeaderContextMenu(const QPoint& menu_location) {
         });
     }
 
-    context_menu.exec(tree_view->viewport()->mapToGlobal(menu_location));
+    ExecContextMenu(context_menu, tree_view->viewport()->mapToGlobal(menu_location));
 }
 
 void GameList::UpdateColumnVisibility() {
@@ -1119,10 +1137,10 @@ void GameList::LoadInterfaceLayout() {
 }
 
 const QStringList GameList::supported_file_extensions = {
-    QStringLiteral("3dsx"), QStringLiteral("elf"), QStringLiteral("axf"),   QStringLiteral("cci"),
-    QStringLiteral("cxi"),  QStringLiteral("app"), QStringLiteral("z3dsx"), QStringLiteral("zcci"),
-    QStringLiteral("zcxi"), QStringLiteral("3ds"),
-};
+    QStringLiteral("3ds"),   QStringLiteral("3dsx"), QStringLiteral("app"),
+    QStringLiteral("axf"),   QStringLiteral("bcci"), QStringLiteral("bcxi"),
+    QStringLiteral("cci"),   QStringLiteral("cxi"),  QStringLiteral("elf"),
+    QStringLiteral("z3dsx"), QStringLiteral("zcci"), QStringLiteral("zcxi")};
 
 void GameList::RefreshGameDirectory() {
     // Do not scan directories when the system is powered on, it will be

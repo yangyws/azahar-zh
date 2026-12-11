@@ -1,24 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 台灣繁體中文在地化資源 (zh-TW) for AzaharPlus -->
-<!-- 100% 符合 Android 官方標準多語系與台灣繁體中文用語規範 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- General application strings -->
-    <string name="app_name" translatable="false">AzaharPlus-zh</string>
-    <string name="app_disclaimer">此軟體用於執行 Nintendo 3DS 掌上型遊戲主機之應用程式。本軟體不包含任何遊戲。\n\n在開始模擬之前，請先選取用於儲存 Azahar 使用者資料的資料夾。\n\n說明：\n</string>
-    <string name="app_notification_channel_name" translatable="false">Azahar</string>
-    <string name="app_notification_channel_id" translatable="false">Azahar</string>
+    <string name="app_disclaimer">此軟體用於執行 Nintendo 3DS 掌上型遊戲主機之應用程式。本軟體不包含任何遊戲。\n\n在開始模擬之前，請先選取用於儲存 Azahar 使用者資料的資料夾。\n\n這是什麼：\n<a href="https://github.com/azahar-emu/azahar/wiki/Android-User-Data-and-Storage">Wiki - Azahar Android 使用者資料與儲存空間說明</a></string>
     <string name="app_notification_channel_description">Azahar 3DS 模擬器通知</string>
     <string name="app_notification_running">Azahar 正在執行中</string>
     <string name="app_game_install_description">接下來，您需要選取應用程式資料夾。Azahar 將會顯示該選取資料夾內的所有 3DS ROM 遊戲。\n\nCIA 格式 ROM、更新檔與 DLC 需透過點擊資料夾圖示並選擇「安裝 CIA」單獨進行安裝。</string>
     <string name="grid_menu_core_settings">設定</string>
-    <string name="grid_menu_core_export_zippass">匯出 ZipPass 資料</string>
-    <string name="grid_menu_core_import_zippass">匯入 ZipPass 資料</string>
     <string name="home_options">選項</string>
     <string name="home_search">搜尋</string>
     <string name="home_games">應用</string>
     <string name="settings_description">配置模擬器設定項</string>
-    <string name="export_zippass_description">將擦身通訊 (StreetPass) 資料匯出為 zip 壓縮檔</string>
-    <string name="import_zippass_description">從 zip 壓縮檔匯入擦身通訊 (StreetPass) 資料</string>
     <string name="install_game_content">安裝 CIA 檔案</string>
     <string name="install_game_content_description">安裝應用、更新或 DLC</string>
     <string name="share_log">分享記錄檔</string>
@@ -29,14 +19,14 @@
     <string name="driver_already_installed">驅動已安裝</string>
     <string name="custom_driver_not_supported">不支援自訂驅動程式</string>
     <string name="custom_driver_not_supported_description">此裝置暫不支援自訂驅動程式。\n請之後再來檢視您的裝置是否已被支援！</string>
+    <string name="custom_driver_non_adreno_warning">偵測到非 Adreno GPU</string>
+    <string name="custom_driver_non_adreno_warning_description">大多數自訂驅動程式都是專為 Qualcomm Adreno GPU 打造，請僅安裝適用於您 GPU 的驅動程式。若驅動程式載入失敗，Azahar 將自動退回使用系統驅動程式。若應用程式發生閃退，請選擇「系統 GPU 驅動程式」。</string>
     <string name="share_log_not_found">未找到記錄檔</string>
     <string name="select_games_folder">選擇應用資料夾</string>
     <string name="select_games_folder_description">允許 Azahar 載入應用程式清單</string>
     <string name="about">關於</string>
-    <string name="clear_streetpass_config">清除擦身通訊 (StreetPass) 設定</string>
-    <string name="citra_description">一款開源的 3DS 模擬器</string>
+    <string name="citra_description">一款開源的 3DS 模擬器\n採用 GPLv3 或更新版本授權條款</string>
     <string name="about_description">構建版本、貢獻者以及更多</string>
-    <string name="clear_streetpass_config_description">當 ZipPass 出現問題或異常時使用</string>
     <string name="games_dir_selected">已選擇應用目錄</string>
     <string name="select_citra_user_folder_home_description">更改 Azahar 用於載入應用的相關檔案</string>
     <string name="theme_and_color_description">更改應用程式的外觀</string>
@@ -60,28 +50,23 @@
     <string name="copied_to_clipboard">已複製到剪貼簿</string>
     <string name="contributors">貢獻者</string>
     <string name="contributors_description">使 Azahar 得以實現的貢獻者</string>
-    <string name="contributors_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus/graphs/contributors</string>
     <string name="licenses_description">Azahar 安卓版使用的專案</string>
     <string name="build">構建版本</string>
     <string name="licenses">許可證</string>
-    <string name="support_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus/discussions</string>
-    <string name="website_link" translatable="false">https://github.com/AzaharPlus/</string>
-    <string name="github_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus</string>
     <string name="welcome">歡迎！</string>
-    <string name="welcome_description"><![CDATA[瞭解如何設定 <b>Azahar</b> 並進行模擬。]]></string>
+    <string name="welcome_description">瞭解如何設定 &lt;b&gt;Azahar&lt;/b&gt; 並進行模擬。</string>
     <string name="get_started">開始</string>
     <string name="step_complete">完成！</string>
     <string name="games">應用</string>
-    <string name="games_description"><![CDATA[使用下面的按鈕選擇您的 <b>應用</b> 資料夾。]]></string>
+    <string name="games_description">使用下面的按鈕選擇您的 &lt;b&gt;應用&lt;/b&gt; 資料夾。</string>
     <string name="done">完成</string>
     <string name="done_description">一切就緒。\n盡情使用模擬器吧！</string>
     <string name="text_continue">繼續</string>
-    <string name="notifications">通知</string>
-    <string name="notifications_description">點選下方按鈕以授予通知權限。</string>
+    <string name="notifications_permission">通知權限</string>
+    <string name="notifications_permission_description">請點擊下方按鈕以授予通知權限。</string>
     <string name="give_permission">授予權限</string>
     <string name="notification_warning">略過授予通知權限？</string>
     <string name="notification_warning_description">Azahar 將無法通知您重要資訊。</string>
-    <string name="filesystem_permission_warning">缺少存取權限</string>
     <string name="filesystem_permission_warning_description">Azahar 需要管理此裝置上檔案的權限，以便儲存與管理其資料。\n\n請在繼續之前授予「檔案系統」存取權限。</string>
     <string name="camera_permission">相機</string>
     <string name="camera_permission_description">在下方授予相機存取權限，以模擬 3DS 的相機鏡頭。</string>
@@ -89,30 +74,34 @@
     <string name="microphone_permission_description">在下方授予麥克風存取權限，以模擬 3DS 的麥克風。</string>
     <string name="filesystem_permission">檔案系統</string>
     <string name="filesystem_permission_description">在下方授予檔案系統存取權限，以允許 Azahar 儲存檔案。</string>
+    <string name="lan_permission">區域網路存取</string>
+    <string name="lan_permission_description">授予區域網路存取權限，以便連線至真實 3DS 主機進行系統設定及其他功能。</string>
+    <string name="lan_warning_description">Azahar 需要區域網路存取權限，才能連線至真實 3DS 主機進行系統設定及其他功能。</string>
     <string name="permission_denied">授權遭拒</string>
     <string name="add_games_warning">跳過選擇應用資料夾？</string>
     <string name="add_games_warning_description">如果未選擇資料夾，軟體將不會顯示在應用程式清單中。</string>
-    <string name="add_games_warning_help" translatable="false">https://web.archive.org/web/20240304210021/https://citra-emu.org/wiki/dumping-game-cartridges/</string>
     <string name="permissions">權限</string>
     <string name="select_emulator_data_folders">資料資料夾</string>
-    <string name="select_emulator_data_folders_description"><![CDATA[選擇資料資料夾<br/>(需先設定使用者資料夾)]]></string>
+    <string name="select_emulator_data_folders_description">選擇資料資料夾&lt;br/&gt;(需先設定使用者資料夾)</string>
     <string name="permissions_description">授予選用權限以使用模擬器的特定功能</string>
+    <string name="missing_permissions">缺少必要權限</string>
     <string name="warning_help">說明</string>
     <string name="warning_skip">跳過</string>
     <string name="warning_cancel">取消</string>
     <string name="select_citra_user_folder">選擇使用者資料夾</string>
-    <string name="select_citra_user_folder_description"><![CDATA[點擊下方按鈕選取您的 <a href="https://web.archive.org/web/20240304193549/https://github.com/citra-emu/citra/wiki/Citra-Android-user-data-and-storage">使用者資料</a> 目錄。]]></string>
+    <string name="select_citra_user_folder_description">請點擊下方按鈕選取您的&lt;a href=\"https://github.com/azahar-emu/azahar/wiki/Android-User-Data-and-Storage\"&gt;使用者資料&lt;/a&gt;目錄。</string>
     <string name="select_which_user_directory_to_use">您似乎同時為 Lime3DS 和 Azahar 設定了使用者目錄。這可能是因為您升級到了 Azahar，並在系統提示時選擇了與 Lime3DS 不同的使用者目錄。\n\n這可能導致您誤以為遺失了存檔或其他設定 - 如果發生這種情況，我們深表歉意。\n\n您想恢復原來的 Lime3DS 使用者目錄、Lime3DS 設定和遊戲存檔，還是保持當前的 ​​Azahar 使用者目錄？\n\n無論您選擇哪種方式，這兩個目錄都不會被刪除，您可以使用“選擇使用者資料夾”選項在它們之間自由切換。</string>
     <string name="keep_current_azahar_directory">保持當前的 Azahar 目錄</string>
     <string name="use_prior_lime3ds_directory">使用先前的 Lime3DS 目錄</string>
     <string name="select">選擇</string>
     <string name="cannot_skip">您不能跳過設定使用者資料夾</string>
     <string name="cannot_skip_directory_description">此步驟是 Azahar 正常執行所必需的。請選擇一個目錄，然後才可繼續。</string>
-    <string name="selecting_user_directory_without_write_permissions">您已失去此目錄的寫入權限：</string>
+    <string name="selecting_user_directory_without_write_permissions">您已失去<a href="https://github.com/azahar-emu/azahar/wiki/Android-User-Data-and-Storage">使用者資料</a>目錄（用於儲存遊戲存檔與其他資訊）的寫入權限。這可能在部分應用程式或 Android 系統更新後發生。請重新選取該目錄以恢復權限，才能繼續使用。</string>
     <string name="invalid_selection">選取無效</string>
     <string name="invalid_user_directory">使用者目錄選取無效。\n請重新選取使用者目錄，並確保是從裝置儲存空間的根目錄瀏覽進入。</string>
     <string name="filesystem_permission_lost">Azahar 已失去管理此裝置上檔案的權限。這通常會在應用程式更新或 Android 系統更新後發生。請在下一個畫面重新授予此權限以繼續使用本 App。</string>
-    <string name="cannot_skip_directory_help" translatable="false">https://web.archive.org/web/20240304193549/https://github.com/citra-emu/citra/wiki/Citra-Android-user-data-and-storage</string>
+    <string name="lan_permission_lost">Azahar 已失去區域網路存取權限。這可能在部分應用程式或 Android 系統更新後發生。請在下一畫面重新授予此權限以繼續使用應用程式。</string>
+    <string name="lan_permission_manual">請授予「鄰近裝置」權限。</string>
     <string name="set_up_theme_settings">主題設定</string>
     <string name="setup_theme_settings_description">配置您的 Azahar 主題偏好。</string>
     <string name="setup_set_theme">設定主題</string>
@@ -127,6 +116,8 @@
     <string name="auto_map_image_description">3DS 正面按鍵菱形配置，其中 A 鍵醒目提示</string>
     <string name="controller_clear_all">清除所有按鍵配置</string>
     <string name="controller_clear_all_confirm">這將會移除目前所有的控制器按鍵配置。</string>
+    <string name="controller_reset_all">將所有按鍵綁定重設為全域設定</string>
+    <string name="controller_reset_all_confirm">這將會把所有控制器按鍵綁定重設為全域綁定設定。</string>
     <string name="controller_circlepad">方向搖桿</string>
     <string name="controller_c">C 搖桿</string>
     <string name="controller_hotkeys">熱鍵</string>
@@ -151,37 +142,25 @@
     <string name="input_binding_description">按下按鍵或輕推搖桿，將其繫結到 %1$s。</string>
     <string name="input_binding_description_vertical_axis">請將搖桿向上推。</string>
     <string name="input_binding_description_horizontal_axis">請將搖桿向右推。</string>
-    <string name="button_a" translatable="false">A</string>
-    <string name="button_b" translatable="false">B</string>
-    <string name="button_select" translatable="false">SELECT</string>
-    <string name="button_start" translatable="false">START</string>
     <string name="button_home">HOME</string>
     <string name="button_swap">交換螢幕</string>
     <string name="button_turbo">加速</string>
     <string name="button_combo">組合鍵</string>
-    <string name="button_x" translatable="false">X</string>
-    <string name="button_y" translatable="false">Y</string>
-    <string name="button_l" translatable="false">L</string>
-    <string name="button_r" translatable="false">R</string>
-    <string name="button_zl" translatable="false">ZL</string>
-    <string name="button_zr" translatable="false">ZR</string>
     <string name="input_message_analog_only">此操作只能繫結到遊戲手把的搖桿或十字方向鍵上！</string>
     <string name="input_message_button_only">此操作只能繫結到遊戲手把的按鍵上！</string>
-    <string name="turbo_limit_hotkey">加速</string>
+    <string name="turbo_toggle_hotkey">加速（切換）</string>
+    <string name="turbo_hold_hotkey">加速（按住）</string>
     <string name="turbo_enabled_toast">加速已啟用</string>
-    <string name="turbo_disabled_toast">加速已禁用</string>
+    <string name="turbo_disabled_toast">加速已停用</string>
     <string name="combo_button_settings">設定組合鍵</string>
     <string name="combo_button_settings_description">選取按下組合鍵時同時觸發的按鈕。</string>
     <string name="setup_system_files">系統檔案</string>
-    <string name="system_files_download">下載系統檔案</string>
     <string name="setup_system_files_description">執行系統檔案操作，如安裝系統檔案或啟動 HOME 選單</string>
-    <string name="system_files_description">下載系統檔案以取得 Mii 檔案、進入 HOME 選單等進階功能</string>
     <string name="setup_tool_connect">連線到 Artic 設定工具</string>
-    <string name="setup_system_files_preamble"><![CDATA[Azahar 需要來自真實掌機的獨有資料和韌體檔案才能使用其部分功能。此類檔案和資料可透過 <a href=https://github.com/azahar-emu/ArticSetupTool>Azahar Artic 設定工具</a>進行設定。<br>注意：<ul><li><b>此操作會將掌機獨有資料安裝到 Azahar，執行設定過程後請勿共享您的使用者或 nand 資料夾！</b></li><li>在執行設定過程時，Azahar 將關聯到執行設定工具的掌機。您可以隨時從模擬器配置選單的“系統”分頁標籤中取消關聯掌機。</li><li>設定系統檔案後，請勿同時使用 Azahar 和 3DS 掌機連線上網，因為這可能會導致問題。</li><li>New 3DS 設定需要先進行舊版 3DS 設定才能運作（建議兩種設定模式都執行）。</li><li>無論執行設定工具的掌機型號如何，兩種設定模式均可運作。</li></ul>]]></string>
+    <string name="setup_system_files_preamble">Azahar 需要來自真實掌機的獨有資料和韌體檔案才能使用其部分功能。此類檔案和資料可透過 &lt;a href=https://github.com/azahar-emu/ArticSetupTool&gt;Azahar Artic 設定工具&lt;/a&gt;進行設定。&lt;br&gt;注意：&lt;ul&gt;&lt;li&gt;&lt;b&gt;此操作會將掌機獨有資料安裝到 Azahar，執行設定過程後請勿共享您的使用者或 nand 資料夾！&lt;/b&gt;&lt;/li&gt;&lt;li&gt;在執行設定過程時，Azahar 將關聯到執行設定工具的掌機。您可以隨時從模擬器配置選單的“系統檔案”分頁標籤中取消關聯掌機。&lt;/li&gt;&lt;li&gt;設定系統檔案後，請勿同時使用 Azahar 和 3DS 掌機連線上網，因為這可能會導致問題。&lt;/li&gt;&lt;li&gt;New 3DS 設定需要先進行舊版 3DS 設定才能運作（建議兩種設定模式都執行）。&lt;/li&gt;&lt;li&gt;無論執行設定工具的掌機型號如何，兩種設定模式均可運作。&lt;/li&gt;&lt;/ul&gt;</string>
     <string name="setup_system_files_detect">正在獲取當前系統檔案狀態，請稍候...</string>
     <string name="delete_system_files">取消關聯掌機獨有資料</string>
-    <string name="delete_system_files_description"><![CDATA[此操作將取消您真實掌機與 Azahar 的關聯，並產生以下後果：<br><ul><li>您的 OTP、SecureInfo 和 LocalFriendCodeSeed 檔案將從 Azahar 中刪除。</li><li>您的好友清單將被重設，並且登出 NNID/PNID 帳戶。</li><li>透過 Azahar 獲得的系統檔案和 eshop 數位版遊戲軟體將無法存取，直到再次關聯同一掌機（儲存的資料不會遺失）。</ul><br>是否繼續？]]></string>
-    <string name="download_system_files">下載系統檔案</string>
+    <string name="delete_system_files_description">此操作將取消您真實掌機與 Azahar 的關聯，並產生以下後果：&lt;br&gt;&lt;ul&gt;&lt;li&gt;您的 OTP、SecureInfo 和 LocalFriendCodeSeed 檔案將從 Azahar 中刪除。&lt;/li&gt;&lt;li&gt;您的好友清單將被重設，並且登出 NNID/PNID 帳戶。&lt;/li&gt;&lt;li&gt;透過 Azahar 獲得的系統檔案和 eshop 數位版遊戲軟體將無法存取，直到再次關聯同一掌機（儲存的資料不會遺失）。&lt;/ul&gt;&lt;br&gt;是否繼續？&lt;/li&gt;</string>
     <string name="setup_system_files_o3ds">舊版 3DS 設定</string>
     <string name="setup_system_files_n3ds">New 3DS 設定</string>
     <string name="setup_system_files_possible">可以進行設定。</string>
@@ -190,25 +169,9 @@
     <string name="setup_system_files_enter_address">輸入 Artic 設定工具地址</string>
     <string name="setup_system_files_preparing">正在準備設定，請稍候...</string>
     <string name="boot_home_menu">啟動 HOME 選單</string>
-    <string name="system_type">系統型號</string>
-    <string name="download">下載</string>
-    <string name="keys_missing">Azahar 缺少下載系統檔案所需的金鑰 (Keys)。</string>
-    <string name="how_to_get_keys"><![CDATA[<a href="https://web.archive.org/web/20240304203412/https://citra-emu.org/wiki/aes-keys/">如何取得金鑰？</a>]]></string>
     <string name="show_home_apps">在應用程式清單中顯示 HOME 選單應用</string>
     <string name="run_system_setup">啟動 HOME 選單時執行系統設定</string>
-    <string name="system_type_minimal">基本核心檔案 (Minimal)</string>
-    <string name="system_type_old_3ds">舊型 3DS (Old 3DS)</string>
-    <string name="system_type_new_3ds">新型 3DS (New 3DS)</string>
-    <string name="downloading_files">正在下載檔案…</string>
-    <string name="downloading_files_description">請勿關閉應用程式。</string>
-    <string name="download_failed">下載失敗</string>
-    <string name="download_failed_description">請確認您的網際網路連線正常後再試一次。</string>
-    <string name="download_success">下載完成！</string>
-    <string name="download_cancelled">已取消下載</string>
-    <string name="download_cancelled_description">請重新下載以避免系統檔案不完整而產生異常。</string>
     <string name="home_menu">HOME 選單</string>
-    <string name="home_menu_warning">系統檔案警告</string>
-    <string name="home_menu_warning_description">由於 Android 儲存存取架構 (SAF) 存取 Azahar 檔案較慢，下載多個版本的系統檔案可能會大幅拖慢載入應用程式、即時存檔與應用程式清單的速度。請僅下載您需要的檔案以維持最快載入速度。</string>
     <string name="generic_buttons">按鍵</string>
     <string name="button">按鍵</string>
     <string name="emulation_settings">模擬設定</string>
@@ -253,6 +216,8 @@
     <string name="compress_cia_installs_description">安裝到模擬 SD 卡時，壓縮 CIA 檔案的內容。僅影響啟用此設定時安裝的 CIA 內容。</string>
     <string name="async_fs_operations">非同步檔案系統操作</string>
     <string name="async_fs_operations_description">使模擬檔案系統的存取採非同步處理。可大幅減少檔案存取造成的畫面頓挫與延遲，但載入時間可能會稍微增加。</string>
+    <string name="per_app_settings_unsupported">不支援個別應用程式設定</string>
+    <string name="per_app_settings_unsupported_description">此應用程式不支援個別應用程式設定，可能是因為它屬於自製程式（Homebrew）。</string>
     <string name="inner_camera">內建相機 (鏡頭)</string>
     <string name="outer_left_camera">外側左相機 (鏡頭)</string>
     <string name="outer_right_camera">外側右相機 (鏡頭)</string>
@@ -276,31 +241,33 @@
     <string name="linear_filtering_description">開啟後，遊戲視覺效果會更加平滑。</string>
     <string name="use_integer_scaling">整數縮放</string>
     <string name="use_integer_scaling_description">以原始 3DS 螢幕的整數倍率進行縮放。對於包含兩種不同螢幕尺寸的配置，最大螢幕將採整數縮放。</string>
-    <string name="texture_filter_name">紋理濾鏡</string>
-    <string name="texture_filter_description">透過對紋理使用濾鏡來增強應用的視覺效果。支援的濾鏡包括 Anime4K Ultrafast、Bicubic、ScaleForce、xBRZ freescale 和 MMPX。</string>
+    <string name="texture_filter_name">材質濾鏡</string>
+    <string name="texture_filter_description">透過對材質套用濾鏡來增強應用程式的視覺效果。支援的濾鏡包括 Anime4K Ultrafast、Bicubic、ScaleForce、xBRZ freescale 和 MMPX。</string>
     <string name="delay_render_thread">延遲遊戲轉譯執行緒</string>
     <string name="delay_render_thread_description">在遊戲轉譯執行緒向 GPU 提交資料時延遲執行緒。有助於解決（極少數）具有動態幀率應用的效能問題。</string>
     <string name="simulate_3ds_gpu_timings">模擬 3DS GPU 時序</string>
     <string name="simulate_3ds_gpu_timings_description">依據實機測量數據延遲 GPU 完成事件，使遊戲擁有更貼近實機的 GPU 時間計量。有助於穩定動態 FPS 遊戲。在極少數情況下關閉此功能可能提升效能，但會降低穩定性。</string>
     <string name="advanced">高階選項</string>
-    <string name="texture_sampling_name">紋理取樣</string>
+    <string name="texture_sampling_name">材質取樣</string>
     <string name="texture_sampling_description">覆蓋遊戲所使用的取樣過濾器。這在某些情況下提升表現不佳的遊戲畫質時可能很有用。如果不確定，請將其設定為“由遊戲控制”</string>
     <string name="use_skip_duplicate_frames">跳過重繪重複畫面</string>
     <string name="use_skip_duplicate_frames_description">跳過非獨特畫面的呈現。這也允許外部幀生成工具 (如 Lossless Scaling / LSFG) 能在 30fps 遊戲中正常運作。</string>
+    <string name="use_limit_frames_ahead_of_gpu">限制領先 GPU 的影格數</string>
+    <string name="use_limit_frames_ahead_of_gpu_description">限制模擬執行緒可領先 GPU 的影格數量。啟用後可降低輸入延遲，但可能會降低執行效能。</string>
     <string name="shaders_accurate_mul">精確乘法運算</string>
     <string name="shaders_accurate_mul_description">在硬體著色器中使用更加精確的乘法運算，這可能會修復一些圖形錯誤。啟用後，效能將有所降低。</string>
     <string name="asynchronous_gpu">啟用非同步 GPU 模擬</string>
     <string name="asynchronous_gpu_description">使用一個單獨執行緒非同步模擬 GPU 。啟用後，遊戲效能將有所提高。</string>
     <string name="frame_limit_enable">執行速度限制</string>
-    <string name="frame_limit_enable_description">啟用後，模擬速度將被限制為正常速度的指定百分比。如果禁用，模擬速度則不受限制，並且加速熱鍵將不起作用。</string>
+    <string name="frame_limit_enable_description">啟用後，模擬速度將被限制為正常速度的指定百分比。若停用，模擬速度則不受限制，且加速熱鍵將不會作用。</string>
     <string name="frame_limit_slider">限制執行速度百分比</string>
-    <string name="frame_limit_slider_description" formatted="false">指定限制執行速度的百分比。預設情況下，100% 將限制為正常執行速度。較高或較低的值將增加或降低執行速度。</string>
+    <string name="frame_limit_slider_description">指定限制執行速度的百分比。預設情況下，100% 將限制為正常執行速度。較高或較低的值將增加或降低執行速度。</string>
     <string name="android_hide_images">在 Android 裝置上隱藏 3DS 影像</string>
     <string name="android_hide_images_description">防止 Android 媒體庫索引 3DS 相機照片、螢幕截圖與自訂材質影像，避免顯示在相簿中。變更此設定後可能需要重新啟動裝置方能生效。</string>
     <string name="turbo_limit">加速限制</string>
     <string name="turbo_limit_description">加速熱鍵啟用時使用的模擬速度限制。</string>
-    <string name="expand_to_cutout_area">擴充套件到裁剪區域</string>
-    <string name="expand_to_cutout_area_description">擴大顯示區域以包含裁剪（或切口）區域。</string>
+    <string name="expand_to_cutout_area">延伸至螢幕挖孔區域</string>
+    <string name="expand_to_cutout_area_description">擴大顯示區域以包含螢幕挖孔（或瀏海）區域。</string>
     <string name="internal_resolution">內部解析度</string>
     <string name="internal_resolution_description">指定轉譯使用的解析度。高解析度將大大提高視覺質量，但也會對效能造成很大影響，並可能導致某些應用出現故障。</string>
     <string name="internal_resolution_setting_auto">自動（螢幕大小）</string>
@@ -328,8 +295,8 @@
     <string name="render3d">立體 3D 模式</string>
     <string name="render3d_description">選取 3D 轉譯的立體 3D 模式。左右分離模式 (Side by Side) 在現代裝置中最常見。紅藍 (Anaglyph) 與隔行掃描 (Interlaced) 模式將一律套用於所有連接的顯示螢幕。</string>
     <string name="factor3d">畫面深度</string>
-    <string name="factor3d_description" formatted="false">指定 3D 滑塊按鈕的值。啟用立體 3D 模式時，應將其設定為高於 0% 的值。\n注意：實機硬體上不可能出現超過 100% 的深度值，並且可能會導致圖形問題</string>
-    <string name="disable_right_eye_render">禁用右眼轉譯</string>
+    <string name="factor3d_description">指定 3D 滑塊按鈕的值。啟用立體 3D 模式時，應將其設定為高於 0% 的值。\n注意：實機硬體上不可能出現超過 100% 的深度值，並且可能會導致圖形問題</string>
+    <string name="disable_right_eye_render">停用右眼轉譯</string>
     <string name="disable_right_eye_render_description">極大地提高某些應用的效能，但可能會導致其他應用出現閃爍。</string>
     <string name="swap_eyes_3d">左右眼交換</string>
     <string name="swap_eyes_3d_description">交換哪隻眼睛顯示在哪一側。結合左右分離模式，可透過鬥雞眼直接裸眼看見 3D 效果！</string>
@@ -350,17 +317,17 @@
     <string name="use_disk_shader_cache_description">透過將生成的著色器快取到儲存空間並載入，以減少畫面頓挫。使用此功能需要啟用硬體著色器。</string>
     <string name="utility">工具</string>
     <string name="dump_textures">傾印材質貼圖</string>
-    <string name="dump_textures_description">將遊戲執行的原始材質傾印至儲存空間，以供製作高畫質材質包</string>
+    <string name="dump_textures_description">將材質傾印至 dump/textures/[Title ID]/。</string>
     <string name="custom_textures">載入自訂高畫質材質</string>
-    <string name="custom_textures_description">載入使用者的自訂材質包，以呈現超高解析度的遊戲貼圖</string>
+    <string name="custom_textures_description">從 load/textures/[Title ID]/ 載入材質。</string>
     <string name="preload_textures">預先載入自訂材質</string>
     <string name="preload_textures_description">遊戲啟動時將自訂材質全數預先載入至記憶體，減少遊玩過程中的讀取頓挫 (需較多 RAM)</string>
     <string name="async_custom_loading">非同步載入自訂材質</string>
     <string name="async_custom_loading_description">在背景非同步載入自訂高畫質材質，以減輕畫面頓挫。</string>
     <string name="audio_volume">音量</string>
     <string name="audio_stretch">音訊拉伸</string>
-    <string name="audio_stretch_description">拉伸音訊以減少破音與音訊延遲。啟用後，會增加音訊延遲並略微降低效能。</string>
-    <string name="realtime_audio">啟用實時音訊</string>
+    <string name="audio_stretch_description">拉伸音訊以減少聲音斷續。啟用後會增加音訊延遲並略微降低效能。</string>
+    <string name="realtime_audio">啟用即時音訊</string>
     <string name="realtime_audio_description">調整音訊播放速度以適應模擬幀率的下降。這意味著即使遊戲幀率較低，音訊也會全速播放。可能會導致音訊不同步問題。</string>
     <string name="simulate_headphones_plugged">模擬耳機插入</string>
     <string name="simulate_headphones_plugged_description">模擬耳機是否已插入模擬的 3DS 主機。</string>
@@ -424,11 +391,14 @@
     <string name="reset_all_settings">重設所有設定項目？</string>
     <string name="reset_all_settings_description">所有高階選項都將恢復為預設值。此操作不可撤銷。</string>
     <string name="settings_reset">設定項目已重設</string>
+    <string name="reset_settings_to_global">重設個別應用程式設定</string>
+    <string name="reset_settings_to_global_description">此應用程式的所有自訂設定都將重設為全域設定值，此操作無法復原。</string>
     <string name="select_rtc_date">選擇日期</string>
     <string name="select_rtc_time">選擇時間</string>
     <string name="reset_setting_confirmation">您確定要將此設定項目重設為預設值嗎？</string>
+    <string name="reset_setting_global_confirmation">確定要將此自訂設定重設回全域設定值嗎？</string>
     <string name="setting_not_editable">您現在不能編輯此項</string>
-    <string name="setting_disabled">設定已禁用</string>
+    <string name="setting_disabled">設定已停用</string>
     <string name="setting_disabled_description_incompatible_setting">由於另一項設定目前不是適用值，因此此設定已被停用。</string>
     <string name="setting_disabled_description_angle">無法變更轉譯器，因為此裝置使用 ANGLE 執行 OpenGL，目前與 Azahar 不相容。將強制使用 Vulkan。</string>
     <string name="setting_not_editable_description">在遊戲執行時此項不能更改。</string>
@@ -450,21 +420,21 @@
     <string name="preferences_audio">聲音</string>
     <string name="preferences_debug">除錯</string>
     <string name="preferences_theme">主題和色彩</string>
-    <string name="preferences_layout">佈局</string>
+    <string name="preferences_layout">版面配置</string>
     <string name="loader_error_generic_title">載入應用程式時發生錯誤</string>
     <string name="loader_error_invalid_format">應用程式檔案格式無效</string>
-    <string name="loader_error_invalid_format_description"><![CDATA[不支援此應用程式檔案格式。<br>請確認您使用的是相容的檔案格式之一：<ul><li>卡匣映像檔：<b>.cci/.zcci/.3ds</b></li><li>可安裝檔案封裝：<b>.cia/.zcia</b></li><li>自製自製軟體：<b>.3dsx/.z3dsx</b></li><li>NCCH 容器：<b>.cxi/.zcxi/.app</b></li><li>ELF 執行檔：<b>.elf/.axf</b></li></ul>]]></string>
+    <string name="loader_error_invalid_format_description">不支援此應用程式檔案格式。&lt;br&gt;請確認您使用的是以下相容檔案格式之一：&lt;ul&gt;&lt;li&gt;卡匣映像檔：&lt;b&gt;.cci/.zcci/.bcci/.3ds&lt;/b&gt;&lt;/li&gt;&lt;li&gt;可安裝封裝檔：&lt;b&gt;.cia/.zcia/.bcia&lt;/b&gt;&lt;/li&gt;&lt;li&gt;自製應用程式：&lt;b&gt;.3dsx/.z3dsx&lt;/b&gt;&lt;/li&gt;&lt;li&gt;NCCH 容器：&lt;b&gt;.cxi/.zcxi/.bcxi/.app&lt;/b&gt;&lt;/li&gt;&lt;li&gt;ELF 執行檔：&lt;b&gt;.elf/.axf&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;</string>
     <string name="loader_error_invalid_system_mode">系統模式無效</string>
     <string name="loader_error_invalid_system_mode_description">若未啟用「New 3DS」模式，則無法載入 New 3DS 專用應用程式。</string>
     <string name="loader_error_applying_patches">套用補丁時發生錯誤</string>
     <string name="loader_error_applying_patches_description">向應用程式套用補丁時發生未預期的錯誤。請查看記錄檔以取得詳細資訊。</string>
     <string name="loader_error_patch_wrong_application">無法套用補丁，因為該補丁是為不同的應用程式所設計。請確認補丁對應正確的應用程式 ID、發行區域與版本。</string>
     <string name="loader_error_encrypted">您的 ROM 是加密的</string>
-    <string name="loader_error_encrypted_description"><![CDATA[Azahar 不支援未解密的加密應用程式。請閱讀我們的 <a href="https://azahar-emu.org/blog/game-loading-changes/">官方部落格文章</a> 瞭解更多資訊。]]></string>
+    <string name="loader_error_encrypted_description">Azahar 不支援未解密的加密應用程式。請閱讀我們的 &lt;a href="https://azahar-emu.org/blog/game-loading-changes/"&gt;官方部落格文章&lt;/a&gt; 瞭解更多資訊。</string>
     <string name="loader_error_file_not_found">ROM 檔案不存在</string>
     <string name="no_game_present">目前沒有可啟動的遊戲！</string>
     <string name="invalid_rom">無效的 ROM 映像檔</string>
-    <string name="loader_error_generic">未知的載入錯誤</string>
+    <string name="loader_error_generic">載入 ROM 時發生錯誤：\"%s (%d)\"</string>
     <string name="core_error_success">成功</string>
     <string name="core_error_not_initialized">核心尚未初始化</string>
     <string name="core_error_get_loader">找不到支援該檔案類型的載入器，檔案格式不相容</string>
@@ -483,16 +453,17 @@
     <string name="core_error_savestate_build_mismatch">即時存檔版本不相容</string>
     <string name="core_error_shutdown_requested">已收到關閉模擬器請求</string>
     <string name="core_error_unknown">未知錯誤</string>
+    <string name="core_error_shader_cache_crash">著色器快取發生閃退</string>
     <string name="emulation_menu_help">按返回鍵撥出選單。</string>
-    <string name="emulation_save_state">儲存存檔</string>
-    <string name="emulation_load_state">讀取存檔</string>
+    <string name="emulation_save_state">建立即時存檔</string>
+    <string name="emulation_load_state">載入即時存檔</string>
     <string name="emulation_empty_state_slot">插槽 %1$d</string>
     <string name="emulation_occupied_state_slot">插槽 %1$d - %2$tF %2$tR</string>
     <string name="emulation_show_fps">顯示 FPS</string>
-    <string name="emulation_haptic_feedback">觸控反饋</string>
+    <string name="emulation_haptic_feedback">觸覺回饋</string>
     <string name="emulation_overlay_options">虛擬按鍵選項</string>
     <string name="emulation_configure_controls">控制設定</string>
-    <string name="emulation_edit_layout">編輯佈局</string>
+    <string name="emulation_edit_layout">編輯版面配置</string>
     <string name="emulation_done">完成</string>
     <string name="emulation_button_sliding">按鍵滑行</string>
     <string name="emulation_button_sliding_disabled">按住起始按下的按鍵</string>
@@ -515,7 +486,7 @@
     <string name="emulation_switch_secondary_layout">副螢幕版型配置</string>
     <string name="emulation_secondary_display_management">副螢幕管理</string>
     <string name="emulation_select_secondary_display">選取顯示螢幕</string>
-    <string name="emulation_switch_secondary_layout_description">有線或無線連線的副螢幕使用佈局（Chromecast, Miracast）</string>
+    <string name="emulation_switch_secondary_layout_description">有線或無線連線的副螢幕使用版面配置（Chromecast, Miracast）</string>
     <string name="emulation_screen_layout_largescreen">大螢幕</string>
     <string name="emulation_screen_layout_portrait">縱向</string>
     <string name="emulation_screen_layout_single">單個螢幕</string>
@@ -533,7 +504,7 @@
     <string name="second_screen_opacity">自訂版型副螢幕不透明度</string>
     <string name="second_screen_opacity_description">使用自訂螢幕版型配置時， 3DS 副螢幕的不透明度。當副螢幕位於主螢幕前面時，此選項很有用。</string>
     <string name="emulation_small_screen_position">小螢幕位置</string>
-    <string name="small_screen_position_description">在“大螢幕”佈局中，小螢幕相對於大螢幕應該出現的位置？</string>
+    <string name="small_screen_position_description">在「大螢幕」版面配置中，小螢幕相對於大螢幕應該出現的位置？</string>
     <string name="small_screen_position_top_right">右上</string>
     <string name="small_screen_position_middle_right">右中</string>
     <string name="small_screen_position_bottom_right">右下（預設）</string>
@@ -545,7 +516,7 @@
     <string name="screen_gap">螢幕間隔</string>
     <string name="screen_gap_description">所有雙屏模式下螢幕之間的間隔。以畫素為單位，相對於上屏的 240 畫素高度進行測量。</string>
     <string name="large_screen_proportion">大螢幕佔比</string>
-    <string name="large_screen_proportion_description">“大螢幕”佈局中大螢幕比小螢幕大多少倍？</string>
+    <string name="large_screen_proportion_description">「大螢幕」版面配置中大螢幕比小螢幕大多少倍？</string>
     <string name="emulation_adjust_custom_layout">在設定中調整自訂版型</string>
     <string name="emulation_landscape_custom_layout">橫向自訂版型</string>
     <string name="emulation_portrait_custom_layout">縱向自訂版型</string>
@@ -555,7 +526,7 @@
     <string name="emulation_custom_layout_y">Y-位置</string>
     <string name="emulation_custom_layout_width">寬度</string>
     <string name="emulation_custom_layout_height">高度</string>
-    <string name="emulation_cycle_landscape_layouts">環形佈局</string>
+    <string name="emulation_cycle_landscape_layouts">循環切換版面配置</string>
     <string name="emulation_swap_screens">交換上下屏</string>
     <string name="emulation_rotate_upright">順時針旋轉螢幕</string>
     <string name="emulation_touch_overlay_reset">重設虛擬按鍵</string>
@@ -569,6 +540,10 @@
     <string name="menu_emulation_amiibo">Amiibo 虛擬公仔</string>
     <string name="menu_emulation_amiibo_load">載入</string>
     <string name="menu_emulation_amiibo_remove">移除</string>
+    <string name="application_settings">個別應用程式設定</string>
+    <string name="global_settings">全域設定</string>
+    <string name="use_global">已自訂：長按即可重設為全域設定</string>
+    <string name="editing_global_when_customized">注意：此項目目前已套用自訂設定，但您正在編輯的是全域設定。</string>
     <string name="select_amiibo">選擇 Amiibo 檔案</string>
     <string name="amiibo_load_error">載入 Amiibo 時出錯</string>
     <string name="amiibo_load_error_message">載入該 Amiibo 檔案時，發生了一個錯誤。請檢查檔案是否完整無錯誤。</string>
@@ -576,7 +551,7 @@
     <string name="resume_emulation">繼續模擬</string>
     <string name="lock_drawer">鎖定側滑選單</string>
     <string name="unlock_drawer">解鎖側滑選單</string>
-    <string name="write_permission_needed">您需要允許 Lime3DS 對外部儲存空間進行讀寫存取，以便模擬器正常工作。</string>
+    <string name="write_permission_needed">您需要允許 Azahar 對外部儲存空間進行讀寫存取，以便模擬器正常工作。</string>
     <string name="load_settings">正在載入設定…</string>
     <string name="external_storage_not_mounted">需要可用的外部儲存才能使用 Azahar</string>
     <string name="select_dir">選擇此目錄</string>
@@ -587,10 +562,8 @@
     <string name="moving_data">移動資料中…</string>
     <string name="copy_file_name">複製檔案：%s</string>
     <string name="copy_complete">複製完成</string>
-    <string name="savestates">儲存存檔</string>
-    <string name="savestate_warning_message">警告：即時存檔不能替代遊戲記憶體檔，它並不完全可靠。
-\n
-\n您必須自行承擔使用風險！</string>
+    <string name="savestates">即時存檔</string>
+    <string name="savestate_warning_message">警告：即時存檔無法取代遊戲內建存檔，且並非完全可靠。\n\n使用風險請自行承擔！</string>
     <string name="software_keyboard">軟體鍵盤</string>
     <string name="i_forgot">我忘記了</string>
     <string name="fixed_length_required">文字長度不正確（應為 %d 個字元）</string>
@@ -610,22 +583,17 @@
     <string name="system_archive_not_found">未找到系統檔案</string>
     <string name="system_archive_not_found_message">%s 遺失。請傾印您的系統檔案。\n繼續模擬可能會導致錯誤與當機。</string>
     <string name="cia_file_not_found">安裝失敗。未找到 CIA 檔案。</string>
-    <string name="zippass_file_not_found">匯入失敗：找不到 ZipPass 檔案。</string>
-    <string name="zippass_import_successful">匯入成功。</string>
-    <string name="zippass_import_failed">匯入失敗。</string>
-    <string name="zippass_import_nothing">沒有任何可匯入的項目。</string>
-    <string name="zippass_export_successful">匯出成功。</string>
-    <string name="zippass_export_failed">匯出失敗。</string>
-    <string name="zippass_export_nothing">沒有任何可匯出的項目。</string>
-    <string name="zippass_clear_success">清除成功。</string>
     <string name="system_archive_general">系統檔案</string>
     <string name="save_load_error">儲存/讀取出現錯誤</string>
+    <string name="savestate_error_message">無法建立或還原即時存檔。&lt;br/&gt;&lt;br/&gt;%1$s</string>
     <string name="fatal_error">致命錯誤</string>
     <string name="fatal_error_message">發生致命錯誤。請查閱記錄檔以取得相關資訊。\n繼續模擬可能會導致錯誤與當機。</string>
     <string name="unsupported_encrypted">不支援的加密應用</string>
     <string name="invalid_system_mode">無效的系統模式</string>
     <string name="invalid_system_mode_message">必須在系統設定中開啟「New 3DS 模式」方可載入 New 3DS 專屬遊戲軟體。</string>
-    <string name="savestate_build_mismatch_message">無法載入即時存檔，因該存檔是由不同版本的 Azahar 所建立：<br/><b>Azahar %1$s</b>。<br/><br/>請參閱官方說明以取得更多詳細資訊。<br/><br/>若欲取回遊戲進度，請降級回 <b>Azahar %1$s</b>，載入此即時存檔後使用遊戲內建的標準存檔功能儲存進度。</string>
+    <string name="shader_cache_crash">著色器快取閃退</string>
+    <string name="shader_cache_crash_message">Azahar 上次為目前遊戲建立著色器快取時意外關閉。圖形驅動程式可能在編譯其中一個快取著色器時發生當機，若繼續執行可能會再次閃退。&lt;br/&gt;&lt;br/&gt;若要重設著色器快取，請在應用程式清單中長按該應用程式，點選 &lt;b&gt;刪除著色器快取&lt;/b&gt;，並選擇 &lt;b&gt;Vulkan&lt;/b&gt;。</string>
+    <string name="savestate_build_mismatch_message">無法載入即時存檔，因為該存檔是由不同版本的 Azahar 所建立：&lt;br/&gt;&lt;b&gt;Azahar %1$s&lt;/b&gt;。&lt;br/&gt;&lt;br/&gt;請參閱我們的部落格文章 &lt;a href=\"https://azahar-emu.org/blog/understanding-save-states/\"&gt;認識即時存檔（understanding savestates）&lt;/a&gt; 以了解更多資訊。&lt;br/&gt;&lt;br/&gt;若要救回遊戲進度，請先降級至 &lt;b&gt;Azahar %1$s&lt;/b&gt;，載入此即時存檔後，改用遊戲／應用程式內建的存檔功能儲存進度。</string>
     <string name="preparing_shaders">正在準備著色器</string>
     <string name="building_shaders">正在建構著色器：%s</string>
     <string name="delete_shader_cache">刪除著色器快取</string>
@@ -638,7 +606,7 @@
     <string name="game_context_open_save_dir">開啟存檔資料資料夾</string>
     <string name="game_context_open_app">開啟應用資料夾</string>
     <string name="game_context_open_mods">開啟模組資料夾</string>
-    <string name="game_context_open_textures">開啟紋理資料夾</string>
+    <string name="game_context_open_textures">開啟材質資料夾</string>
     <string name="game_context_open_dlc">開啟 DLC 資料夾</string>
     <string name="game_context_open_updates">開啟更新資料夾</string>
     <string name="game_context_open_extra">開啟額外資料資料夾</string>
@@ -694,8 +662,9 @@
     <string name="cheats_error_no_name">名稱不能為空</string>
     <string name="cheats_error_no_code_lines">程式碼不能為空</string>
     <string name="cheats_error_on_line">第 %1$d 行出現錯誤</string>
-    <string name="cia_install_notification_channel_name" translatable="false">Azahar CIA 安裝進度</string>
-    <string name="cia_install_notification_channel_id" translatable="false">citra-cia</string>
+    <plurals name="cia_install_toast">
+        <item quantity="other">正在安裝 %d 個檔案。請查看通知以了解詳情。</item>
+    </plurals>
     <string name="cia_install_notification_channel_description">CIA 安裝期間的 Azahar 通知</string>
     <string name="cia_install_notification_title">正在安裝 CIA 檔案</string>
     <string name="cia_install_notification_installing">正在安裝 %1$s (%2$d/%3$d)</string>
@@ -708,7 +677,6 @@
     <string name="cia_install_error_encrypted">“%s”必須先解密才能與 Azahar 一起使用。\n 需要一臺真正的 3DS 掌機</string>
     <string name="cia_install_error_unknown">安裝“%s”時出現未知錯誤。
 \n詳情請參閱記錄檔</string>
-    <string name="memory_formatted" translatable="false">%1$s %2$s</string>
     <string name="memory_byte">位元組</string>
     <string name="memory_byte_shorthand">B</string>
     <string name="memory_kilobyte">KB</string>
@@ -727,13 +695,6 @@
     <string name="static_theme_color_description">更改應用選單的顏色主題</string>
     <string name="use_black_backgrounds">黑色背景</string>
     <string name="use_black_backgrounds_description">使用深色主題時，套用黑色背景。</string>
-    <string name="system_region_jpn" translatable="false">JPN</string>
-    <string name="system_region_usa" translatable="false">USA</string>
-    <string name="system_region_eur" translatable="false">EUR</string>
-    <string name="system_region_aus" translatable="false">AUS</string>
-    <string name="system_region_chn" translatable="false">CHN</string>
-    <string name="system_region_kor" translatable="false">KOR</string>
-    <string name="system_region_twn" translatable="false">TWN</string>
     <string name="language_japanese">日語（日本語）</string>
     <string name="language_english">英語（English）</string>
     <string name="language_french">法語（Français）</string>
@@ -759,16 +720,9 @@
     <string name="real_openal">實體裝置（OpenAL）</string>
     <string name="side_by_side">並排螢幕</string>
     <string name="side_by_side_full">左右並排 (全寬)</string>
-    <string name="anaglyph">立體圖形</string>
+    <string name="anaglyph">雙色立體（Anaglyph）</string>
     <string name="interlaced">交錯</string>
     <string name="reverse_interlaced">逆向交錯</string>
-    <string name="opengles" translatable="false">OpenGLES</string>
-    <string name="vulkan" translatable="false">Vulkan</string>
-    <string name="anime4k" translatable="false">Anime4K</string>
-    <string name="bicubic" translatable="false">Bicubic</string>
-    <string name="scaleforce" translatable="false">ScaleForce</string>
-    <string name="xbrz" translatable="false">xBRZ</string>
-    <string name="mmpx" translatable="false">MMPX</string>
     <string name="game_controlled">由遊戲控制</string>
     <string name="nearest_neighbor">最近鄰</string>
     <string name="linear">線性過濾</string>
@@ -930,12 +884,25 @@
     <string name="artic_base">Artic Base</string>
     <string name="artic_base_connect_description">連線到執行 Artic Base 伺服器的真實主機</string>
     <string name="artic_base_connect">連線到 Artic Base</string>
-    <string name="artic_base_enter_address">輸入 Arctic Base 伺服器地址</string>
+    <string name="artic_base_enter_address">輸入 Artic Base 伺服器地址</string>
     <string name="emulation_quicksave_slot">快速儲存</string>
     <string name="emulation_quicksave">快速儲存</string>
     <string name="emulation_quickload">快速載入</string>
     <string name="emulation_occupied_quicksave_slot">快速儲存 - %1$tF %1$tR</string>
     <string name="quickload_not_found">沒有可用的快速儲存。</string>
+    <string name="compress">壓縮</string>
+    <string name="compressing">正在壓縮中…</string>
+    <string name="decompress">解壓縮</string>
+    <string name="decompressing">正在解壓縮中…</string>
+    <string name="compress_success">檔案壓縮成功完成。</string>
+    <string name="compress_unsupported">此檔案格式不支援壓縮。</string>
+    <string name="compress_already">此檔案已經是壓縮格式。</string>
+    <string name="compress_failed">檔案壓縮失敗。</string>
+    <string name="decompress_success">檔案解壓縮成功完成。</string>
+    <string name="decompress_unsupported">此檔案格式不支援解壓縮。</string>
+    <string name="decompress_not_compressed">此檔案未被壓縮。</string>
+    <string name="decompress_failed">檔案解壓縮失敗。</string>
+    <string name="compress_decompress_installed_app">已安裝之應用程式無法直接進行壓縮或解壓縮。</string>
     <string name="multiplayer">多人連線</string>
     <string name="multiplayer_description">建立專屬遊戲房間或加入現有房間與全球玩家連線同樂</string>
     <string name="multiplayer_room_title">房間：%1$s</string>
@@ -943,7 +910,6 @@
     <string name="multiplayer_create_room">建立房間</string>
     <string name="multiplayer_join_room">加入房間</string>
     <string name="multiplayer_public_room">瀏覽公開大廳</string>
-    <string name="multiplayer_wifi_direct">Wi-Fi Direct 面對面直連</string>
     <string name="multiplayer_username">玩家名稱</string>
     <string name="multiplayer_ip_address">伺服器 IP 位址</string>
     <string name="multiplayer_ip_port">通訊埠 (Port)</string>
@@ -963,7 +929,7 @@
     <string name="multiplayer_wrong_password">房間密碼錯誤</string>
     <string name="multiplayer_could_not_connect">無法連線至伺服器</string>
     <string name="multiplayer_room_is_full">房間人數已滿</string>
-    <string name="multiplayer_host_banned">房主已被伺服器封鎖</string>
+    <string name="multiplayer_host_banned">房主已被封鎖</string>
     <string name="multiplayer_permission_denied">權限不足，拒絕存取</string>
     <string name="multiplayer_no_such_user">查無此使用者</string>
     <string name="multiplayer_already_in_room">您已在房間中</string>
@@ -977,7 +943,7 @@
     <string name="multiplayer_room_moderator">房間管理員</string>
     <string name="multiplayer_member_join">%1$s 已加入房間</string>
     <string name="multiplayer_member_leave">%1$s 已離開房間</string>
-    <string name="multiplayer_member_kicked">%1$s 已被踢出房間</string>
+    <string name="multiplayer_member_kicked">%1$s 已被踢出</string>
     <string name="multiplayer_member_banned">%1$s 已被封鎖</string>
     <string name="multiplayer_address_unbanned">位址已解除封鎖</string>
     <string name="multiplayer_kick_member">踢出房間</string>
@@ -1007,7 +973,6 @@
     <string name="multiplayer_room_browser">公開大廳清單</string>
     <string name="multiplayer_no_rooms_found">未找到任何公開房間</string>
     <string name="multiplayer_password_required">此房間需要密碼</string>
-    <string name="multiplayer_player_count" translatable="false">：%1$d/%2$d 人</string>
     <string name="multiplayer_game">指定遊戲</string>
     <string name="multiplayer_no_game_info">任意遊戲</string>
     <string name="multiplayer_password_protected">受密碼保護的房間</string>
@@ -1019,6 +984,89 @@
     <string name="prefered_game_name">偏好遊戲</string>
     <string name="multiplayer_no_game">未找到遊戲</string>
     <string name="no_preference">不限遊戲</string>
+    <string name="update_available">發現新版本</string>
+    <string name="update_available_description">已有新版本的 Azahar 釋出（版本 %1$s）。\n是否前往下載？</string>
+    <string name="check_for_updates">檢查軟體更新</string>
+    <string name="check_for_updates_description">當 Azahar 有可用之新版本時在應用程式內發出通知提示。</string>
+    <string name="update_check_channel">更新檢查通道</string>
+    <string name="update_check_channel_description">檢查更新時所依循之發布版本通道。</string>
+    <string name="update_check_channel_stable">穩定版 (Stable)</string>
+    <string name="update_check_channel_prerelease">預覽測試版 (Prerelease)</string>
+    <string name="app_name" translatable="false">AzaharPlus-zh</string>
+    <string name="app_notification_channel_name" translatable="false">Azahar</string>
+    <string name="app_notification_channel_id" translatable="false">Azahar</string>
+    <string name="grid_menu_core_export_zippass">匯出 ZipPass 資料</string>
+    <string name="grid_menu_core_import_zippass">匯入 ZipPass 資料</string>
+    <string name="export_zippass_description">將擦身通訊 (StreetPass) 資料匯出為 zip 壓縮檔</string>
+    <string name="import_zippass_description">從 zip 壓縮檔匯入擦身通訊 (StreetPass) 資料</string>
+    <string name="clear_streetpass_config">清除擦身通訊 (StreetPass) 設定</string>
+    <string name="clear_streetpass_config_description">當 ZipPass 出現問題或異常時使用</string>
+    <string name="contributors_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus/graphs/contributors</string>
+    <string name="support_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus/discussions</string>
+    <string name="website_link" translatable="false">https://github.com/AzaharPlus/</string>
+    <string name="github_link" translatable="false">https://github.com/AzaharPlus/AzaharPlus</string>
+    <string name="notifications">通知</string>
+    <string name="notifications_description">點選下方按鈕以授予通知權限。</string>
+    <string name="filesystem_permission_warning">缺少存取權限</string>
+    <string name="add_games_warning_help" translatable="false">https://web.archive.org/web/20240304210021/https://citra-emu.org/wiki/dumping-game-cartridges/</string>
+    <string name="cannot_skip_directory_help" translatable="false">https://web.archive.org/web/20240304193549/https://github.com/citra-emu/citra/wiki/Citra-Android-user-data-and-storage</string>
+    <string name="button_a" translatable="false">A</string>
+    <string name="button_b" translatable="false">B</string>
+    <string name="button_select" translatable="false">SELECT</string>
+    <string name="button_start" translatable="false">START</string>
+    <string name="button_x" translatable="false">X</string>
+    <string name="button_y" translatable="false">Y</string>
+    <string name="button_l" translatable="false">L</string>
+    <string name="button_r" translatable="false">R</string>
+    <string name="button_zl" translatable="false">ZL</string>
+    <string name="button_zr" translatable="false">ZR</string>
+    <string name="turbo_limit_hotkey">加速</string>
+    <string name="system_files_download">下載系統檔案</string>
+    <string name="system_files_description">下載系統檔案以取得 Mii 檔案、進入 HOME 選單等進階功能</string>
+    <string name="download_system_files">下載系統檔案</string>
+    <string name="system_type">系統型號</string>
+    <string name="download">下載</string>
+    <string name="keys_missing">Azahar 缺少下載系統檔案所需的金鑰 (Keys)。</string>
+    <string name="how_to_get_keys">&lt;a href="https://web.archive.org/web/20240304203412/https://citra-emu.org/wiki/aes-keys/"&gt;如何取得金鑰？&lt;/a&gt;</string>
+    <string name="system_type_minimal">基本核心檔案 (Minimal)</string>
+    <string name="system_type_old_3ds">舊型 3DS (Old 3DS)</string>
+    <string name="system_type_new_3ds">新型 3DS (New 3DS)</string>
+    <string name="downloading_files">正在下載檔案…</string>
+    <string name="downloading_files_description">請勿關閉應用程式。</string>
+    <string name="download_failed">下載失敗</string>
+    <string name="download_failed_description">請確認您的網際網路連線正常後再試一次。</string>
+    <string name="download_success">下載完成！</string>
+    <string name="download_cancelled">已取消下載</string>
+    <string name="download_cancelled_description">請重新下載以避免系統檔案不完整而產生異常。</string>
+    <string name="home_menu_warning">系統檔案警告</string>
+    <string name="home_menu_warning_description">由於 Android 儲存存取架構 (SAF) 存取 Azahar 檔案較慢，下載多個版本的系統檔案可能會大幅拖慢載入應用程式、即時存檔與應用程式清單的速度。請僅下載您需要的檔案以維持最快載入速度。</string>
+    <string name="zippass_file_not_found">匯入失敗：找不到 ZipPass 檔案。</string>
+    <string name="zippass_import_successful">匯入成功。</string>
+    <string name="zippass_import_failed">匯入失敗。</string>
+    <string name="zippass_import_nothing">沒有任何可匯入的項目。</string>
+    <string name="zippass_export_successful">匯出成功。</string>
+    <string name="zippass_export_failed">匯出失敗。</string>
+    <string name="zippass_export_nothing">沒有任何可匯出的項目。</string>
+    <string name="zippass_clear_success">清除成功。</string>
+    <string name="cia_install_notification_channel_name" translatable="false">Azahar CIA 安裝進度</string>
+    <string name="cia_install_notification_channel_id" translatable="false">citra-cia</string>
+    <string name="memory_formatted" translatable="false">%1$s %2$s</string>
+    <string name="system_region_jpn" translatable="false">JPN</string>
+    <string name="system_region_usa" translatable="false">USA</string>
+    <string name="system_region_eur" translatable="false">EUR</string>
+    <string name="system_region_aus" translatable="false">AUS</string>
+    <string name="system_region_chn" translatable="false">CHN</string>
+    <string name="system_region_kor" translatable="false">KOR</string>
+    <string name="system_region_twn" translatable="false">TWN</string>
+    <string name="opengles" translatable="false">OpenGLES</string>
+    <string name="vulkan" translatable="false">Vulkan</string>
+    <string name="anime4k" translatable="false">Anime4K</string>
+    <string name="bicubic" translatable="false">Bicubic</string>
+    <string name="scaleforce" translatable="false">ScaleForce</string>
+    <string name="xbrz" translatable="false">xBRZ</string>
+    <string name="mmpx" translatable="false">MMPX</string>
+    <string name="multiplayer_wifi_direct">Wi-Fi Direct 面對面直連</string>
+    <string name="multiplayer_player_count" translatable="false">：%1$d/%2$d 人</string>
     <string name="multiplayer_no_preferred_game">無</string>
     <string name="multiplayer_prefered_game_name_invalid">建立房間時必須選擇一個偏好的遊戲軟體。</string>
     <string name="multiplayer_default_room_name">%1$s 的遊戲室</string>
@@ -1030,27 +1078,6 @@
     <string name="multiplayer_wifi_direct_not_supported">此裝置不支援 Wi-Fi Direct 直連功能</string>
     <string name="multiplayer_wifi_direct_permission_needed">需要 Wi-Fi 周邊裝置存取權限。請授予權限後再試一次。</string>
     <string name="multiplayer_wifi_direct_select_peer">[ %1$s ] 請選取要連線的裝置</string>
-    <string name="compress">壓縮</string>
-    <string name="compressing">正在壓縮中…</string>
-    <string name="decompress">解壓縮</string>
-    <string name="decompressing">正在解壓縮中…</string>
-    <string name="compress_success">檔案壓縮成功完成。</string>
-    <string name="compress_unsupported">此檔案格式不支援壓縮。</string>
-    <string name="compress_already">此檔案已經是壓縮格式。</string>
-    <string name="compress_failed">檔案壓縮失敗。</string>
-    <string name="decompress_success">檔案解壓縮成功完成。</string>
-    <string name="decompress_unsupported">此檔案格式不支援解壓縮。</string>
-    <string name="decompress_not_compressed">此檔案未被壓縮。</string>
-    <string name="decompress_failed">檔案解壓縮失敗。</string>
-    <string name="compress_decompress_installed_app">已安裝之應用程式無法直接進行壓縮或解壓縮。</string>
     <string name="stable_channel_update_link" translatable="false">https://azahar-emu.org/pages/download/</string>
     <string name="prerelease_channel_update_link" translatable="false">https://github.com/azahar-emu/azahar/releases</string>
-    <string name="update_available">發現新版本</string>
-    <string name="update_available_description">已有新版本釋出，是否前往下載？</string>
-    <string name="check_for_updates">檢查軟體更新</string>
-    <string name="check_for_updates_description">當 Azahar 有可用之新版本時在應用程式內發出通知提示。</string>
-    <string name="update_check_channel">更新檢查通道</string>
-    <string name="update_check_channel_description">檢查更新時所依循之發布版本通道。</string>
-    <string name="update_check_channel_stable">穩定版 (Stable)</string>
-    <string name="update_check_channel_prerelease">預覽測試版 (Prerelease)</string>
 </resources>
